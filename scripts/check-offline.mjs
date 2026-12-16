@@ -6,7 +6,9 @@ assert.deepEqual(files, ['index.html'], 'La build deve contenere un unico HTML')
 const html = await readFile(new URL('dist/index.html', root), 'utf8');
 assert(!/<script[^>]+src=/i.test(html), 'Nessuno script esterno');
 assert(!/<link[^>]+href=["'](?!data:)/i.test(html), 'Nessuno stile o font esterno');
-assert(!/url\(\s*["']?(?!data:)[^)]*\.(?:woff2?|ttf|png|jpe?g|svg)/i.test(html), 'Asset incorporati');
+assert(!/url\(\s*["']?(?!data:)[^)]*\.(?:woff2?|ttf|png|jpe?g|webp|svg)/i.test(html), 'Asset incorporati');
+assert(!/<img\b[^>]*\bsrc=["']https?:\/\//i.test(html), 'Nessuna immagine remota');
+assert(!/<input\b/i.test(html), 'Nessun elemento input nella pagina');
 assert(!/\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/.test(html), 'Nessuna richiesta API');
 assert(!/serviceWorker\.register/.test(html), 'Nessun service worker necessario');
 assert(html.includes('data:font/woff2;base64,'), 'Font incorporati');

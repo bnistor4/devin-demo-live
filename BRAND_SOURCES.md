@@ -23,6 +23,10 @@ Il wordmark Devin è nel menu e nel blocco contatto; il wordmark Cognition è ne
 
 I nomi MUSE e Speck&Tech sono testo dell’evento, non riproduzioni dei loro loghi. I loghi Cognition e Devin restano marchi dei rispettivi titolari; la loro presenza non implica che le simulazioni siano sessioni reali o un sito ufficiale di Cognition.
 
+## Immagini prodotto
+
+I fotogrammi sono tratti da video e immagini delle documentazioni ufficiali su [docs.devin.ai](https://docs.devin.ai) (video Devin Review, primo avvio, Computer Use e macOS); le altre immagini provengono da [devin.ai](https://devin.ai). Sono incorporati localmente nella build. Non sono state apportate modifiche oltre al ridimensionamento e alla compressione.
+
 ## Offline
 
 Tutti i file dei marchi e il font sono locali e incorporati nella build finale. I link sopra documentano le fonti: la demo non li richiede durante il caricamento o l’uso.

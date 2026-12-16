@@ -1,8 +1,8 @@
 # Devin — dal dire al fare
 
-Una piattaforma interattiva in italiano per il meetup MUSE × Speck&Tech del 17 dicembre 2026. La hero è un puzzle a tutto schermo con otto pezzi a incastro: scegli un argomento e il pezzo si espande nella simulazione. Tornando indietro, il puzzle si ricompone. Informazioni e contatti si trovano sotto, scorrendo la pagina.
+Una piattaforma interattiva in italiano per il meetup MUSE × Speck&Tech del 17 dicembre 2026. La hero è un puzzle a tutto schermo con otto pezzi a incastro: scegli un argomento e si apre un workspace a passi, con fotogrammi reali e schermate ricostruite. L’ultimo passo, «In pratica», riassume come usare la funzione e perché è utile. Tornando al puzzle, puoi scegliere un altro pezzo. Informazioni e contatti si trovano sotto, scorrendo la pagina.
 
-Otto simulazioni guidate: sessioni, Bot, PR e review, test UI, automazioni, chat, ricerca e sessioni parallele. Tutte locali: nessuna AI, API o trasmissione di dati.
+Otto esperienze guidate: sessioni, macchine virtuali, test end-to-end, Devin Review, Automations, Slack e chat, Bot e managed Devins. Ogni esperienza racconta il flusso con passi navigabili, immagini di prodotto o mock HTML statici. Tutto resta locale: nessuna AI, API o trasmissione di dati.
 
 ## Sviluppo
 
@@ -49,11 +49,13 @@ Tutte le esperienze sono dichiaratamente simulate. Non avviano sessioni reali, n
 
 ## Struttura
 
-- `src/main.ts`: esperienze, contenuti e interazioni;
+- `src/main.ts`: avvio, navigazione, progressi e interazioni accessibili;
+- `src/content.ts`: testi, immagini e mock HTML delle otto esperienze;
+- `src/workspace.ts`, `src/workspace.css`: workspace a passi e relativi visual;
 - `src/page.ts`: pagina principale, hero-puzzle e contatti;
 - `src/puzzle.ts`, `src/puzzle.css`: pezzi SVG a incastro con pulsanti nativi, layout 3×3 su desktop e 2×4 su telefono;
 - `src/scene.ts`: espansione e ritorno animati con View Transitions native, fallback locale e rispetto di movimento ridotto;
-- `src/style.css`: stile responsive e modalità movimento ridotto;
+- `src/style.css`, `src/puzzle.css`: stile della pagina e puzzle responsive;
 - `src/design-system/`: token del tema chiaro Devin e font Inter;
 - `src/assets/brand/`: loghi ufficiali Devin e Cognition, incorporati offline;
 - `src/config/contact.ts`: contatti e CTA;
