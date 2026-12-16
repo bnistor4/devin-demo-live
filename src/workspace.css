@@ -27,6 +27,11 @@
 .step-navigation button:disabled { opacity: .4; }
 .step-navigation button.is-primary { border-color: #191919; background: #191919; color: #fff; font-weight: 500; }
 .step-navigation button.is-primary:hover { background: #363636; }
+.step-navigation.is-practical { gap: 8px; }
+.step-navigation.is-practical > [data-action="previous"] { gap: 6px; padding: 8px 9px; font-size: 11px; }
+.practical-next { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.practical-next button.is-primary { padding: 8px 9px; font-size: 11px; white-space: nowrap; }
+.license-secondary { color: #555; font-size: 10px; white-space: nowrap; }
 .step-dots { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
 .step-dot { width: 7px; height: 7px; padding: 0; border-radius: 50%; background: #d2d2d2; }
 .step-dot:hover { background: #8b8b8b; }
@@ -206,6 +211,11 @@
   .step-navigation { order: 1; }
   .step-navigation button { min-height: 40px; padding: 8px 12px; font-size: 12px; }
   .step-navigation button .icon { width: 12px; height: 12px; }
+  .step-navigation.is-practical { gap: 6px; }
+  .step-navigation.is-practical > [data-action="previous"] { padding: 8px; font-size: 11px; }
+  .practical-next { gap: 6px; }
+  .practical-next button.is-primary { padding: 8px; font-size: 10px; }
+  .license-secondary { font-size: 9px; }
   .vm-options { gap: 5px; }
   .vm-option { min-height: 105px; padding: 9px 7px; border-radius: 8px; }
   .vm-option strong { margin-bottom: 7px; font-size: 11px; }
