@@ -15,7 +15,7 @@ export function renderPage({ puzzle, explored, icon }: {
         <a class="brand" href="#" aria-label="Devin, torna all’inizio"><img class="devin-wordmark" src="${devinWordmark}" alt="Devin" width="119" height="28" /></a>
         <span class="brand-note">MUSE × Speck&Tech <span>17.12.2026 · Trento</span></span>
         <nav aria-label="Navigazione principale"><a href="#come-funziona">Come funziona</a></nav>
-        <a class="nav-cta" href="#provalo">Parliamone ${icon('diagonal')}</a>
+        <a class="nav-cta" href="#provalo">Chiedimi una licenza ${icon('diagonal')}</a>
       </div>
     </header>
     <main>
@@ -31,15 +31,45 @@ export function renderPage({ puzzle, explored, icon }: {
         <div class="steps-grid"><article><span class="step-number">01</span><h3>Chiedi dove lavori già</h3><p>Sito di Devin, Slack, Teams, Linear, Jira o un commento su GitHub.</p></article><article><span class="step-number">02</span><h3>Devin lavora sul suo computer</h3><p>Una macchina virtuale nel cloud: scrive il codice, lo esegue e prova l’app nel browser.</p></article><article><span class="step-number">03</span><h3>Tu rivedi e decidi</h3><p>Ricevi una pull request con la spiegazione, il video del test e la revisione di Devin Review.</p></article></div>
         <div class="honesty-note">${icon('shield')}<p>Questa pagina mostra fotogrammi reali dal video ufficiale e schermate ricostruite. Devin vero lavora sui tuoi repository, con gli accessi che gli dai, e le persone restano responsabili delle decisioni.</p></div>
       </div></section>
-      <section id="provalo" class="contact-section wrap" aria-labelledby="contact-title"><div class="contact-panel">
-        <div class="contact-copy"><img class="contact-wordmark" src="${devinWordmark}" alt="Devin" width="119" height="28" /><span class="eyebrow">LA PROSSIMA IDEA È LA TUA.</span><h2 id="contact-title">${invitation}</h2><div class="contact-actions">
-          ${contact.email ? `<a class="button cream-button" href="mailto:${escape(contact.email)}">${icon('mail')} Scrivimi una mail ${icon('diagonal')}</a>` : ''}
-          ${contact.linkedin ? `<a class="button cream-button" href="${escape(contact.linkedin)}" target="_blank" rel="noopener noreferrer">${icon('link')} Ci vediamo su LinkedIn ${icon('diagonal')}</a>` : ''}
-          ${!contact.email && !contact.linkedin ? `<span class="contact-placeholder">${icon('chat')} ${escape(contact.placeholder)}</span>` : ''}
-        </div></div>
-        <div class="contact-side"><div class="contact-ticket">${contact.qrImageDataUrl.startsWith('data:image/') ? `<img class="qr-image" src="${escape(contact.qrImageDataUrl)}" alt="${escape(contact.qrLabel)}" /><span>${escape(contact.qrLabel)}</span>` : `${icon('chat')}<strong>${escape(contact.name)}</strong><span>Un’idea, una domanda,<br>un primo ciao.</span><span class="ticket-location">MUSE, Trento ${icon('diagonal')}</span>`}</div></div>
-      </div></section>
+      <section id="provalo" class="contact-section wrap" aria-labelledby="contact-title">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <span class="eyebrow">PROVALO NEL TUO LAVORO</span>
+            <h2 id="contact-title">${escape(invitation)}</h2>
+            <p>Apri il link o inquadra il QR: mi scrivi e troviamo insieme il modo per farti provare Devin.</p>
+            <a class="button license-button" href="${escape(contact.licenseUrl)}" target="_blank" rel="noopener noreferrer">Chiedimi una licenza ${icon('diagonal')}</a>
+          </div>
+          <div class="contact-license-card">
+            <div class="contact-qr contact-qr-large" data-qr="${escape(contact.licenseUrl)}" role="img" aria-label="QR per chiedere una licenza"></div>
+            <span>Inquadra per chiedere una licenza</span>
+            <code>bnistor.dev/hi</code>
+          </div>
+        </div>
+        <div class="contact-social" aria-labelledby="contact-social-title">
+          <h3 id="contact-social-title">Resta in contatto</h3>
+          <div class="contact-social-grid">
+            <article class="contact-social-card">
+              <div class="contact-social-copy">
+                <h4>Canale Telegram</h4>
+                <p>Segui il canale Devin su Telegram.</p>
+                <code>bnistor.dev/devin-telegram</code>
+                <a href="${escape(contact.telegramUrl)}" target="_blank" rel="noopener noreferrer">Apri Telegram ↗</a>
+              </div>
+              <div class="contact-qr contact-qr-small" data-qr="${escape(contact.telegramUrl)}" role="img" aria-label="QR per il canale Telegram"></div>
+            </article>
+            <article class="contact-social-card">
+              <div class="contact-social-copy">
+                <h4>Devin AI Trento su Luma</h4>
+                <p>Trova gli eventi e iscriviti su Luma.</p>
+                <code>luma.com/devin-ai-trento</code>
+                <a href="${escape(contact.lumaUrl)}" target="_blank" rel="noopener noreferrer">Apri Luma ↗</a>
+              </div>
+              <div class="contact-qr contact-qr-small" data-qr="${escape(contact.lumaUrl)}" role="img" aria-label="QR per gli eventi su Luma"></div>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer class="footer wrap"><div class="footer-brand"><span>Devin è un prodotto di</span><img src="${cognitionWordmark}" alt="Cognition" width="123" height="24" /></div><span>MUSE × Speck&Tech · Trento</span><button id="reset-progress" title="Azzera le demo esplorate">Ricomincia il percorso ${icon('refresh')}</button></footer>
+    <footer class="footer wrap"><div class="footer-brand"><span>Devin è un prodotto di</span><img src="${cognitionWordmark}" alt="Cognition" width="123" height="24" /></div><span>MUSE × Speck&Tech · Trento</span><a href="${escape(contact.telegramUrl)}" target="_blank" rel="noopener noreferrer">Telegram</a><a href="${escape(contact.lumaUrl)}" target="_blank" rel="noopener noreferrer">Luma</a><button id="reset-progress" title="Azzera le demo esplorate">Ricomincia il percorso ${icon('refresh')}</button></footer>
     <div id="modal-root"></div><div class="toast" role="status" id="toast"></div>`;
 }

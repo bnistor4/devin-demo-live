@@ -1,14 +1,9 @@
-/** Edit these values, then run npm run build. Empty values show a clear placeholder.
- * Keep QR images local: use a data:image/... URL, never an external image URL.
- * Contact links open only when a visitor clicks; the demo never calls external APIs.
- */
+// URL pubblici per la licenza, il canale e gli eventi.
 export const contact = {
-  name: 'Parliamone al meetup',
-  email: '',
-  linkedin: '',
-  qrImageDataUrl: '',
-  qrLabel: 'Inquadra per contattarmi',
-  placeholder: 'Il contatto arriva qui. Nel frattempo, chiedimelo di persona!',
+  licenseUrl: 'https://bnistor.dev/hi',
+  telegramUrl: 'https://bnistor.dev/devin-telegram/',
+  lumaUrl: 'https://luma.com/devin-ai-trento',
 };
 
+// Invito usato come titolo della sezione contatti.
 export const invitation = 'Vuoi provare Devin nel tuo lavoro? Scrivimi e troviamo il modo per farti avere una licenza per provarlo';

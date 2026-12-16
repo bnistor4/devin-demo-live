@@ -8,6 +8,8 @@ import { changeScene } from './scene';
 import { renderPage } from './page';
 import { demos } from './content';
 import { renderWorkspace } from './workspace';
+import { contact } from './config/contact';
+import QRCode from 'qrcode';
 import devinSymbol from './assets/brand/devin-symbol.svg';
 import appIcon192 from './assets/icon-192.png';
 import appIcon512 from './assets/icon-512.png';
@@ -77,6 +79,22 @@ function render() {
   const puzzle = renderPuzzle(demos, explored, icon);
   document.querySelector<HTMLDivElement>('#app')!.innerHTML = renderPage({ puzzle, explored: explored.size, icon });
   bindPage();
+  void renderContactQrs();
+}
+
+async function renderContactQrs() {
+  const placeholders = [...document.querySelectorAll<HTMLElement>('[data-qr]')];
+  await Promise.all(placeholders.map(async placeholder => {
+    const url = placeholder.dataset.qr;
+    if (!url) return;
+    const svg = await QRCode.toString(url, {
+      type: 'svg',
+      margin: 1,
+      errorCorrectionLevel: 'M',
+      color: { dark: '#191919', light: '#ffffff' },
+    });
+    if (placeholder.isConnected && placeholder.dataset.qr === url) placeholder.innerHTML = svg;
+  }));
 }
 
 function bindPage() {

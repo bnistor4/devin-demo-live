@@ -32,16 +32,13 @@ Nessun CDN, tracker, fetch, API, service worker o risorsa esterna. I link di con
 
 ## Personalizza i contatti
 
-Modifica `src/config/contact.ts`, poi ricrea la build. Sono disponibili:
+Modifica gli URL in `src/config/contact.ts`, poi ricrea la build:
 
-- `name`: intestazione del biglietto di contatto;
-- `email`: indirizzo senza `mailto:`; vuoto per nascondere il pulsante;
-- `linkedin`: URL completo HTTPS; vuoto per nascondere il pulsante;
-- `qrImageDataUrl`: immagine QR già generata, come data URL `data:image/png;base64,...`; vuota per mostrare il biglietto, senza un QR finto;
-- `qrLabel`: testo alternativo e didascalia del QR;
-- `placeholder`: messaggio in assenza di contatti.
+- `licenseUrl`: link per chiedere una licenza;
+- `telegramUrl`: canale Devin su Telegram;
+- `lumaUrl`: pagina degli eventi Devin AI Trento su Luma.
 
-Non inserire URL di immagini remote: una data URL mantiene il QR utilizzabile offline. La CTA richiesta è definita separatamente in `invitation` e mantenuta testualmente.
+La pagina genera i tre QR come SVG inline usando `qrcode`: restano incorporati nella build e funzionano anche aprendo il file offline. `invitation` contiene il testo esatto mostrato come titolo della sezione.
 
 ## Cosa dimostra (e cosa no)
 

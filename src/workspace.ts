@@ -1,4 +1,5 @@
 import type { Demo } from './content';
+import { contact } from './config/contact';
 
 type Icon = (name: string, extra?: string) => string;
 
@@ -61,10 +62,10 @@ export function renderWorkspace(demo: Demo, stepIndex: number, icon: Icon, devin
             ${step.text ? `<p class="step-text">${escape(step.text)}</p>` : ''}
           </section>
             <div class="step-controls">
-              <nav class="step-navigation" aria-label="Navigazione dei passi">
+              <nav class="step-navigation ${isPractical ? 'is-practical' : ''}" aria-label="Navigazione dei passi">
                 <button type="button" data-action="previous" ${stepIndex === 0 ? 'disabled' : ''}>${icon('arrow')}<span>Indietro</span></button>
               ${isPractical
-                ? '<button class="is-primary" type="button" data-action="next-demo"><span>Prossimo pezzo →</span></button>'
+                ? `<div class="practical-next"><button class="is-primary" type="button" data-action="next-demo"><span>Prossimo pezzo →</span></button><a class="license-secondary" href="${escape(contact.licenseUrl)}" target="_blank" rel="noopener noreferrer">Chiedimi una licenza ↗</a></div>`
                 : `<button type="button" data-action="next"><span>${nextLabel}</span>${icon('arrow')}</button>`}
             </nav>
             <div class="step-dots" aria-label="Seleziona un passo">${dots}</div>
