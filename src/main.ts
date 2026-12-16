@@ -244,13 +244,24 @@ document.addEventListener('keydown', event => {
     closeDemo();
     return;
   }
+  if ((event.key === 'ArrowUp' || event.key === 'ArrowDown') && event.target instanceof HTMLElement && event.target.matches('.visual-stage, .workspace-copy')) {
+    const region = event.target;
+    const maxScroll = region.scrollHeight - region.clientHeight;
+    if (maxScroll > 0) {
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const distance = Math.max(40, region.clientHeight * 0.12);
+      region.scrollTop = Math.max(0, Math.min(maxScroll, region.scrollTop + direction * distance));
+      event.preventDefault();
+      return;
+    }
+  }
   if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !isEditableTarget(event.target)) {
     event.preventDefault();
     setStep(stepIndex + (event.key === 'ArrowRight' ? 1 : -1));
     return;
   }
   if (event.key === 'Tab') {
-    const focusables = [...document.querySelectorAll<HTMLElement>('.workspace-modal button:not([disabled]), .workspace-modal a[href]')];
+    const focusables = [...document.querySelectorAll<HTMLElement>('.workspace-modal button:not([disabled]), .workspace-modal a[href], .workspace-modal [tabindex="0"]')];
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
     if (event.shiftKey && (document.activeElement === first || !document.querySelector('.workspace-modal')?.contains(document.activeElement))) {

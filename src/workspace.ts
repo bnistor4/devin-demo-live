@@ -50,7 +50,7 @@ export function renderWorkspace(demo: Demo, stepIndex: number, icon: Icon, devin
         <button class="workspace-close" id="close-modal" type="button" aria-label="Torna al puzzle">${icon('arrow')}<span>Torna al puzzle</span></button>
       </header>
       <div class="workspace-layout">
-        <div class="workspace-copy">
+        <div class="workspace-copy" tabindex="0" aria-label="Contenuto del passo">
           <div class="workspace-intro">
             <span class="workspace-tag">${escape(demo.tag)}</span>
             <h2 id="demo-title">${escape(demo.title)}</h2>
@@ -72,7 +72,7 @@ export function renderWorkspace(demo: Demo, stepIndex: number, icon: Icon, devin
           </div>
         </div>
         <div class="workspace-visual-column">
-          <div class="visual-stage" aria-label="Visual del passo: ${escape(step.title)}">${renderVisual(demo, stepIndex)}</div>
+          <div class="visual-stage" tabindex="0" aria-label="Visual del passo: ${escape(step.title)}">${renderVisual(demo, stepIndex)}</div>
         </div>
       </div>
     </section>
