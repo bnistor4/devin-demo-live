@@ -161,6 +161,7 @@ function renderModal(){
   document.querySelectorAll<HTMLButtonElement>('[data-trigger]').forEach(b=>b.onclick=()=>{selected=b.dataset.trigger!;phase=0;autoCount=0;renderModal();document.querySelector<HTMLButtonElement>(`[data-trigger="${selected}"]`)?.focus();});
   document.querySelectorAll<HTMLButtonElement>('[data-channel]').forEach(b=>b.onclick=()=>{channel=b.dataset.channel!;phase=0;renderModal();document.querySelector<HTMLButtonElement>(`[data-channel="${channel}"]`)?.focus();});
   document.querySelectorAll<HTMLInputElement>('[data-task]').forEach(b=>b.onchange=()=>{const t=Number(b.dataset.task);b.checked?selectedTasks.add(t):selectedTasks.delete(t);renderModal();document.querySelector<HTMLInputElement>(`[data-task="${t}"]`)?.focus();});
+  const chatInput=document.querySelector<HTMLInputElement>('#chat-input');if(chatInput)chatInput.oninput=()=>{chatText=chatInput.value;};
   const chat=document.querySelector<HTMLFormElement>('#chat-form');if(chat)chat.onsubmit=e=>{e.preventDefault();const v=document.querySelector<HTMLInputElement>('#chat-input')!.value.trim();if(!v)return;chatText=v;phase=1;renderModal();document.querySelector<HTMLButtonElement>('.chat-link')?.focus();};
 }
 document.addEventListener('keydown',e=>{
