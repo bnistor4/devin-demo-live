@@ -3,6 +3,7 @@ import cognitionWordmark from './assets/brand/cognition-wordmark.svg';
 import { contact, invitation } from './config/contact';
 
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
 
 export function renderPage({ puzzle, explored, icon }: {
   puzzle: string; explored: number;
@@ -42,7 +43,7 @@ export function renderPage({ puzzle, explored, icon }: {
           <div class="contact-license-card">
             <div class="contact-qr contact-qr-large" data-qr="${escape(contact.licenseUrl)}" role="img" aria-label="QR per chiedere una licenza"></div>
             <span>Inquadra per chiedere una licenza</span>
-            <code>bnistor.dev/hi</code>
+            <code>${escape(displayUrl(contact.licenseUrl))}</code>
           </div>
         </div>
         <div class="contact-social" aria-labelledby="contact-social-title">
@@ -52,7 +53,7 @@ export function renderPage({ puzzle, explored, icon }: {
               <div class="contact-social-copy">
                 <h4>Canale Telegram</h4>
                 <p>Segui il canale Devin su Telegram.</p>
-                <code>bnistor.dev/devin-telegram</code>
+                <code>${escape(displayUrl(contact.telegramUrl))}</code>
                 <a href="${escape(contact.telegramUrl)}" target="_blank" rel="noopener noreferrer">Apri Telegram ↗</a>
               </div>
               <div class="contact-qr contact-qr-small" data-qr="${escape(contact.telegramUrl)}" role="img" aria-label="QR per il canale Telegram"></div>
@@ -61,7 +62,7 @@ export function renderPage({ puzzle, explored, icon }: {
               <div class="contact-social-copy">
                 <h4>Devin AI Trento su Luma</h4>
                 <p>Trova gli eventi e iscriviti su Luma.</p>
-                <code>luma.com/devin-ai-trento</code>
+                <code>${escape(displayUrl(contact.lumaUrl))}</code>
                 <a href="${escape(contact.lumaUrl)}" target="_blank" rel="noopener noreferrer">Apri Luma ↗</a>
               </div>
               <div class="contact-qr contact-qr-small" data-qr="${escape(contact.lumaUrl)}" role="img" aria-label="QR per gli eventi su Luma"></div>

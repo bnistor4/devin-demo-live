@@ -182,6 +182,7 @@ function closeDemo() {
 function setStep(nextIndex: number, focusAction?: string, focusStep?: number) {
   if (!active) return;
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const focusVisualStage = focused?.classList.contains('visual-stage') ?? false;
   const currentAction = focused?.dataset.action;
   const currentStep = focused?.dataset.step;
   const currentId = focused?.id;
@@ -195,9 +196,11 @@ function setStep(nextIndex: number, focusAction?: string, focusStep?: number) {
   const step = focusStep ?? (currentStep === undefined ? undefined : Number(currentStep));
   const actionButton = action ? document.querySelector<HTMLButtonElement>(`.workspace-modal [data-action="${action}"]`) : null;
   const stepButton = step === undefined ? null : document.querySelector<HTMLButtonElement>(`.workspace-modal [data-step="${step}"]`);
-  const target = actionButton && !actionButton.disabled
-    ? actionButton
-    : stepButton ?? (currentId ? document.getElementById(currentId) : null) ?? document.querySelector<HTMLElement>('#step-copy h3');
+  const target = focusVisualStage
+    ? document.querySelector<HTMLElement>('.workspace-modal .visual-stage')
+    : actionButton && !actionButton.disabled
+      ? actionButton
+      : stepButton ?? (currentId ? document.getElementById(currentId) : null) ?? document.querySelector<HTMLElement>('#step-copy h3');
   target?.focus({ preventScroll: true });
 }
 
