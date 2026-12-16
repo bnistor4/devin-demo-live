@@ -118,9 +118,9 @@ function openDemo(id:string){
   document.querySelector<HTMLButtonElement>('#close-modal')?.focus();
 }
 function closeDemo(){
-  const id=active?.id;active=null;document.body.classList.remove('modal-open');const y=window.scrollY;render();window.scrollTo(0,y);
+  const openerId=previousFocus?.dataset.demo;active=null;document.body.classList.remove('modal-open');const y=window.scrollY;render();window.scrollTo(0,y);
   if(previousFocus?.id==='surprise')document.querySelector<HTMLButtonElement>('#surprise')?.focus({preventScroll:true});
-  else document.querySelector<HTMLButtonElement>(`[data-demo="${id}"]`)?.focus({preventScroll:true});
+  else (document.querySelector<HTMLButtonElement>(`[data-demo="${openerId}"]`)??document.querySelector<HTMLButtonElement>('[data-filter][aria-pressed="true"]'))?.focus({preventScroll:true});
 }
 const status=(text:string,good=true)=>`<div class="result-banner ${good?'success':'warning'}">${icon(good?'check':'search')}<span>${text}</span></div>`;
 const action=(label:string,which='next',extra='')=>`<button class="button primary demo-action" data-action="${which}" ${extra}>${label} ${icon('arrow')}</button>`;
