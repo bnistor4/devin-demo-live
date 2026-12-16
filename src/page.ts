@@ -1,9 +1,8 @@
 import devinWordmark from './assets/brand/devin-wordmark.svg';
 import cognitionWordmark from './assets/brand/cognition-wordmark.svg';
-import { contact, invitation } from './config/contact';
+import { contact, displayUrl, invitation, qrTargets } from './config/contact';
 
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '');
 
 export function renderPage({ puzzle, explored, icon }: {
   puzzle: string; explored: number;
@@ -15,8 +14,19 @@ export function renderPage({ puzzle, explored, icon }: {
       <div class="nav-wrap">
         <a class="brand" href="#" aria-label="Devin, torna all’inizio"><img class="devin-wordmark" src="${devinWordmark}" alt="Devin" width="119" height="28" /></a>
         <span class="brand-note">MUSE × Speck&Tech <span>17.12.2026 · Trento</span></span>
-        <nav aria-label="Navigazione principale"><a href="#come-funziona">Come funziona</a></nav>
-        <a class="nav-cta" href="#provalo">Chiedimi una licenza ${icon('diagonal')}</a>
+        <nav aria-label="Navigazione principale">
+          <a href="#come-funziona">Come funziona</a>
+          <button class="header-qr-action" type="button" data-qr-kind="license">${icon('qr')}<span>Licenza</span></button>
+          <button class="header-qr-action" type="button" data-qr-kind="telegram">${icon('qr')}<span>Telegram</span></button>
+          <button class="header-qr-action" type="button" data-qr-kind="luma">${icon('qr')}<span>Luma</span></button>
+        </nav>
+        <button class="mobile-qr-toggle" id="mobile-qr-toggle" type="button" aria-label="Apri il menu QR" aria-controls="mobile-qr-menu" aria-haspopup="true" aria-expanded="false">${icon('qr')}<span>QR</span></button>
+        <div class="mobile-qr-menu" id="mobile-qr-menu" role="group" aria-label="Apri un codice QR" hidden>
+          <button type="button" data-qr-kind="license">${icon('qr')}<span>Licenza</span></button>
+          <button type="button" data-qr-kind="telegram">${icon('qr')}<span>Telegram</span></button>
+          <button type="button" data-qr-kind="luma">${icon('qr')}<span>Luma</span></button>
+        </div>
+        <a class="nav-cta" href="#provalo"><span class="nav-cta-full">Chiedimi una licenza</span><span class="nav-cta-short">Licenza</span>${icon('diagonal')}</a>
       </div>
     </header>
     <main>
@@ -41,7 +51,10 @@ export function renderPage({ puzzle, explored, icon }: {
             <a class="button license-button" href="${escape(contact.licenseUrl)}" target="_blank" rel="noopener noreferrer">Chiedimi una licenza ${icon('diagonal')}</a>
           </div>
           <div class="contact-license-card">
-            <div class="contact-qr contact-qr-large" data-qr="${escape(contact.licenseUrl)}" role="img" aria-label="QR per chiedere una licenza"></div>
+            <button class="contact-qr-button contact-qr-large" type="button" data-qr-kind="license" aria-label="${escape(qrTargets.license.ariaLabel)}">
+              <span class="contact-qr-code" data-qr="${escape(contact.licenseUrl)}" aria-hidden="true"></span>
+              <span class="contact-qr-expand" aria-hidden="true">${icon('expand')}</span>
+            </button>
             <span>Inquadra per chiedere una licenza</span>
             <code>${escape(displayUrl(contact.licenseUrl))}</code>
           </div>
@@ -56,7 +69,11 @@ export function renderPage({ puzzle, explored, icon }: {
                 <code>${escape(displayUrl(contact.telegramUrl))}</code>
                 <a href="${escape(contact.telegramUrl)}" target="_blank" rel="noopener noreferrer">Apri Telegram ↗</a>
               </div>
-              <div class="contact-qr contact-qr-small" data-qr="${escape(contact.telegramUrl)}" role="img" aria-label="QR per il canale Telegram"></div>
+              <button class="contact-qr-button contact-qr-small" type="button" data-qr-kind="telegram" aria-label="${escape(qrTargets.telegram.ariaLabel)}">
+                <span class="contact-qr-code" data-qr="${escape(contact.telegramUrl)}" aria-hidden="true"></span>
+                <span class="contact-qr-expand" aria-hidden="true">${icon('expand')}</span>
+                <span class="contact-qr-hint">Tocca per ingrandire</span>
+              </button>
             </article>
             <article class="contact-social-card">
               <div class="contact-social-copy">
@@ -65,7 +82,11 @@ export function renderPage({ puzzle, explored, icon }: {
                 <code>${escape(displayUrl(contact.lumaUrl))}</code>
                 <a href="${escape(contact.lumaUrl)}" target="_blank" rel="noopener noreferrer">Apri Luma ↗</a>
               </div>
-              <div class="contact-qr contact-qr-small" data-qr="${escape(contact.lumaUrl)}" role="img" aria-label="QR per gli eventi su Luma"></div>
+              <button class="contact-qr-button contact-qr-small" type="button" data-qr-kind="luma" aria-label="${escape(qrTargets.luma.ariaLabel)}">
+                <span class="contact-qr-code" data-qr="${escape(contact.lumaUrl)}" aria-hidden="true"></span>
+                <span class="contact-qr-expand" aria-hidden="true">${icon('expand')}</span>
+                <span class="contact-qr-hint">Tocca per ingrandire</span>
+              </button>
             </article>
           </div>
         </div>

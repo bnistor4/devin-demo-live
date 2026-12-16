@@ -3,6 +3,10 @@
 .workspace-header { min-height: 66px; flex: 0 0 66px; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 28px; background: #fff; }
 .workspace-breadcrumb { display: flex; align-items: center; gap: 11px; min-width: 0; color: #767676; font-size: 11px; }
 .workspace-breadcrumb img { width: 18px; height: 21px; object-fit: contain; }
+.workspace-home { display: inline-flex; align-items: center; gap: 11px; min-width: 0; margin: -6px -8px; padding: 6px 8px; border-radius: 7px; background: transparent; color: inherit; font: inherit; white-space: nowrap; }
+.workspace-home:hover { background: #f5f5f5; color: #191919; }
+.workspace-home:focus-visible { outline: 2px solid #317cff; outline-offset: 2px; }
+.workspace-home img { flex: 0 0 auto; }
 .workspace-breadcrumb strong { color: #191919; font-weight: 500; white-space: nowrap; }
 .breadcrumb-divider { color: #c6c6c6; }
 .workspace-close { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 38px; padding: 8px 12px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fff; font-size: 12px; white-space: nowrap; }
@@ -183,7 +187,7 @@
   .workspace-header { min-height: 58px; flex-basis: 58px; padding: 0 15px; gap: 8px; }
   .workspace-breadcrumb { gap: 7px; font-size: 9px; }
   .workspace-breadcrumb img { width: 16px; height: 18px; }
-  .workspace-breadcrumb span:first-of-type { display: none; }
+  .workspace-home > span { display: none; }
   .workspace-close { min-height: 35px; padding: 7px 9px; gap: 6px; font-size: 10px; }
   .workspace-close .icon { width: 13px; height: 13px; }
   .workspace-layout { display: flex; flex-direction: column; gap: 0; min-height: 0; padding: 0; }

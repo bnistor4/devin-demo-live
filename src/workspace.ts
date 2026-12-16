@@ -46,7 +46,13 @@ export function renderWorkspace(demo: Demo, stepIndex: number, icon: Icon, devin
   return `<div class="modal-backdrop">
     <section class="workspace-modal" role="dialog" aria-modal="true" aria-labelledby="demo-title">
       <header class="workspace-header">
-        <div class="workspace-breadcrumb"><img src="${devinSymbol}" width="18" height="21" alt="Devin" /><span>Esperienza ${String(demoIndex + 1).padStart(2, '0')} / 08</span><span class="breadcrumb-divider">/</span><strong>${escape(demo.tag)}</strong></div>
+        <div class="workspace-breadcrumb">
+          <button class="workspace-home" id="workspace-home" type="button" aria-label="Torna alla home">
+            <img src="${devinSymbol}" width="18" height="21" alt="" />
+            <span>Esperienza ${String(demoIndex + 1).padStart(2, '0')} / 08</span>
+          </button>
+          <span class="breadcrumb-divider">/</span><strong>${escape(demo.tag)}</strong>
+        </div>
         <button class="workspace-close" id="close-modal" type="button" aria-label="Torna al puzzle">${icon('arrow')}<span>Torna al puzzle</span></button>
       </header>
       <div class="workspace-layout">

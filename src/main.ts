@@ -8,7 +8,7 @@ import { changeScene } from './scene';
 import { renderPage } from './page';
 import { demos } from './content';
 import { renderWorkspace } from './workspace';
-import { contact } from './config/contact';
+import { openQrOverlay } from './qr-overlay';
 import QRCode from 'qrcode';
 import devinSymbol from './assets/brand/devin-symbol.svg';
 import appIcon192 from './assets/icon-192.png';
@@ -58,6 +58,8 @@ const icons: Record<string, string> = {
   mail: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 5 9 8 9-8"/>',
   link: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
   shield: '<path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6z"/><path d="m8 12 3 3 5-6"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v2m-6 5h2m3-3h2m-3 0v3"/>',
+  expand: '<path d="M15 3h6v6m0-6-7 7M9 21H3v-6m0 6 7-7M3 9V3h6M3 3l7 7m5 11h6v-6m0 6-7-7"/>',
 };
 
 const icon = (name: string, extra = '') =>
@@ -97,9 +99,38 @@ async function renderContactQrs() {
   }));
 }
 
+function setMobileQrMenu(open: boolean, focusToggle = false) {
+  const menu = document.querySelector<HTMLElement>('#mobile-qr-menu');
+  const toggle = document.querySelector<HTMLButtonElement>('#mobile-qr-toggle');
+  if (!menu || !toggle) return;
+  menu.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  if (focusToggle) toggle.focus({ preventScroll: true });
+}
+
 function bindPage() {
   document.querySelectorAll<HTMLButtonElement>('[data-demo]').forEach(button => {
     button.onclick = () => openDemo(button.dataset.demo!, button);
+  });
+
+  const mobileQrToggle = document.querySelector<HTMLButtonElement>('#mobile-qr-toggle');
+  const mobileQrMenu = document.querySelector<HTMLElement>('#mobile-qr-menu');
+  if (mobileQrToggle && mobileQrMenu) {
+    mobileQrToggle.onclick = () => {
+      const opening = mobileQrMenu.hidden;
+      setMobileQrMenu(opening);
+      if (opening) mobileQrMenu.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true });
+    };
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-qr-kind]').forEach(button => {
+    button.onclick = () => {
+      const kind = button.dataset.qrKind;
+      if (kind !== 'license' && kind !== 'telegram' && kind !== 'luma') return;
+      const fromMobileMenu = button.closest('#mobile-qr-menu') !== null;
+      if (fromMobileMenu) setMobileQrMenu(false);
+      openQrOverlay(kind, fromMobileMenu ? mobileQrToggle : button);
+    };
   });
 
   const surpriseButton = document.querySelector<HTMLButtonElement>('#surprise')!;
@@ -162,21 +193,24 @@ function openDemo(id: string, opener?: HTMLElement) {
   }, source, () => document.querySelector<HTMLElement>('.workspace-modal'));
 }
 
-function closeDemo() {
+function closeDemo(returnToHome = false) {
   if (!active) return;
   const openerId = previousFocus?.dataset.demo;
   const specialId = previousFocus?.id;
   const opener = () => specialId
     ? document.getElementById(specialId)
     : document.querySelector<HTMLElement>(`[data-demo="${openerId}"]`);
-  const y = window.scrollY;
+  const destination = () => returnToHome
+    ? document.querySelector<HTMLElement>('.brand') ?? document.querySelector<HTMLElement>('[data-demo]')
+    : opener() ?? document.getElementById('surprise');
+  const y = returnToHome ? 0 : window.scrollY;
   changeScene(() => {
     active = null;
     document.body.classList.remove('modal-open');
     render();
-    window.scrollTo(0, y);
-    (opener() ?? document.getElementById('surprise'))?.focus({ preventScroll: true });
-  }, document.querySelector<HTMLElement>('.workspace-modal'), opener, true);
+    window.scrollTo({ top: y, behavior: returnToHome ? 'instant' : 'auto' });
+    destination()?.focus({ preventScroll: true });
+  }, document.querySelector<HTMLElement>('.workspace-modal'), destination, true);
 }
 
 function setStep(nextIndex: number, focusAction?: string, focusStep?: number) {
@@ -214,7 +248,8 @@ function openNextDemo() {
 }
 
 function bindWorkspace() {
-  document.querySelector<HTMLButtonElement>('#close-modal')!.onclick = closeDemo;
+  document.querySelector<HTMLButtonElement>('#close-modal')!.onclick = () => closeDemo();
+  document.querySelector<HTMLButtonElement>('#workspace-home')!.onclick = () => closeDemo(true);
   document.querySelector<HTMLElement>('.modal-backdrop')!.onclick = event => {
     if (event.target === event.currentTarget) closeDemo();
   };
@@ -240,7 +275,21 @@ function bindWorkspace() {
   });
 }
 
+document.addEventListener('pointerdown', event => {
+  const menu = document.querySelector<HTMLElement>('#mobile-qr-menu');
+  const toggle = document.querySelector<HTMLButtonElement>('#mobile-qr-toggle');
+  if (!menu || menu.hidden || !(event.target instanceof Node)) return;
+  if (menu.contains(event.target) || toggle?.contains(event.target)) return;
+  setMobileQrMenu(false);
+});
+
 document.addEventListener('keydown', event => {
+  const mobileQrMenu = document.querySelector<HTMLElement>('#mobile-qr-menu');
+  if (event.key === 'Escape' && mobileQrMenu && !mobileQrMenu.hidden) {
+    event.preventDefault();
+    setMobileQrMenu(false, true);
+    return;
+  }
   if (!active) return;
   if (event.key === 'Escape') {
     event.preventDefault();

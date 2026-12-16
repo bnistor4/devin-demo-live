@@ -14,16 +14,28 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .skip-link { position: fixed; top: -80px; left: 20px; z-index: 150; background: var(--primary-action); color: white; padding: 12px 20px; border-radius: 8px; }
 .skip-link:focus { top: 12px; }
 .header { height: 76px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; background: rgb(252 252 252 / .96); backdrop-filter: blur(16px); }
-.nav-wrap { max-width: 1320px; height: 100%; margin: auto; padding: 0 40px; display: flex; align-items: center; gap: 24px; }
+.nav-wrap { position: relative; max-width: 1320px; height: 100%; margin: auto; padding: 0 40px; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; flex-shrink: 0; }
 .devin-wordmark { width: 119px; height: 28px; }
 .brand-note { font-size: 12px; color: var(--text-muted); border-left: 1px solid var(--border); padding-left: 24px; }
 nav { margin-left: auto; display: flex; align-items: center; gap: 28px; }
 nav a { color: var(--text-muted); font-size: 13px; }
 nav a:hover { color: var(--text); }
+.header nav { gap: 18px; }
+.header nav .header-qr-action { display: inline-flex; align-items: center; gap: 6px; padding: 7px 0; background: transparent; color: #555; font-size: 12px; white-space: nowrap; }
+.header nav .header-qr-action:hover { color: #191919; }
+.header nav .header-qr-action .icon { width: 15px; height: 15px; }
+.mobile-qr-toggle { display: none; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 9px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fff; font-size: 12px; white-space: nowrap; }
+.mobile-qr-toggle .icon { width: 16px; height: 16px; }
+.mobile-qr-menu { position: absolute; top: calc(100% - 2px); right: 18px; z-index: 30; display: grid; gap: 2px; min-width: 158px; padding: 6px; border: 1px solid #e5e5e5; border-radius: 9px; background: #fff; box-shadow: 0 8px 24px rgb(25 25 25 / .12); }
+.mobile-qr-menu[hidden] { display: none; }
+.mobile-qr-menu button { display: flex; align-items: center; gap: 9px; padding: 10px 11px; border-radius: 6px; background: transparent; font-size: 12px; text-align: left; }
+.mobile-qr-menu button:hover { background: #f4f4f4; }
+.mobile-qr-menu .icon { width: 15px; height: 15px; color: #666; }
 .nav-cta { display: inline-flex; align-items: center; gap: 16px; padding: 9px 15px; background: #191919; color: #fff; font-size: 13px; border-radius: 999px; }
 .nav-cta:hover { background: #363636; }
 .nav-cta .icon { width: 15px; height: 15px; }
+.nav-cta-short { display: none; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; border-radius: 999px; padding: 12px 20px; min-height: 46px; font-size: 14px; font-weight: 500; line-height: 1.4; transition: background .16s, border-color .16s; border: 1px solid transparent; }
 .button .icon { width: 17px; height: 17px; }
 .eyebrow { display: block; color: var(--text-muted); font-size: 10px; letter-spacing: .11em; font-weight: 500; }
@@ -49,16 +61,23 @@ nav a:hover { color: var(--text); }
 .license-button { background: #191919; color: #fff; }
 .license-button:hover { background: #363636; }
 .contact-license-card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; text-align: center; }
-.contact-qr { display: grid; flex: 0 0 auto; place-items: center; }
-.contact-qr svg { display: block; width: 100%; height: 100%; }
+.contact-qr-button { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; padding: 0; background: transparent; cursor: pointer; }
+.contact-qr-button:hover .contact-qr-code { box-shadow: 0 2px 10px rgb(25 25 25 / .12); }
+.contact-qr-code { display: grid; flex: 0 0 auto; place-items: center; background: #fff; }
+.contact-qr-code svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
 .contact-qr-large { width: 220px; height: 220px; }
-.contact-qr-small { width: 96px; height: 96px; }
+.contact-qr-large .contact-qr-code { width: 220px; height: 220px; }
+.contact-qr-small { width: 112px; }
+.contact-qr-small .contact-qr-code { width: 96px; height: 96px; }
+.contact-qr-expand { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 5px; background: rgb(255 255 255 / .94); color: #555; box-shadow: 0 1px 5px rgb(25 25 25 / .12); }
+.contact-qr-expand .icon { width: 13px; height: 13px; }
+.contact-qr-hint { margin-top: 5px; color: #777; font-size: 9px; line-height: 1.2; white-space: nowrap; }
 .contact-license-card > span { color: #555; font-size: 13px; }
 .contact-license-card code, .contact-social-card code { color: #555; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .contact-social { margin-top: 32px; }
 .contact-social > h3 { margin: 0 0 16px; font-size: 20px; font-weight: 500; }
 .contact-social-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
-.contact-social-card { display: grid; grid-template-columns: minmax(0,1fr) 96px; align-items: center; gap: 18px; min-width: 0; padding: 22px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; }
+.contact-social-card { display: grid; grid-template-columns: minmax(0,1fr) 112px; align-items: center; gap: 18px; min-width: 0; padding: 22px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; }
 .contact-social-copy { min-width: 0; }
 .contact-social-card h4 { margin: 0 0 7px; font-size: 16px; font-weight: 500; }
 .contact-social-card p { margin: 0 0 8px; color: #626262; font-size: 13px; line-height: 1.5; }
@@ -77,6 +96,21 @@ nav a:hover { color: var(--text); }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); background: #191919; color: white; border-radius: 8px; padding: 13px 20px; opacity: 0; visibility: hidden; z-index: 130; font-size: 13px; box-shadow: var(--shadow-L4); max-width: calc(100% - 32px); transition: opacity .18s, transform .18s, visibility .18s; }
 .toast.show { opacity: 1; visibility: visible; transform: translate(-50%,0); }
 body.modal-open { overflow: hidden; }
+html.qr-overlay-open, body.qr-overlay-open { overflow: hidden; }
+.qr-overlay-backdrop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: auto; background: #fff; animation: qr-overlay-fade .18s ease both; }
+.qr-overlay-dialog { position: relative; display: grid; place-items: center; width: 100%; min-height: 100%; padding: 64px 24px 28px; }
+.qr-overlay-close { position: absolute; top: 22px; right: 24px; z-index: 1; min-height: 40px; padding: 9px 14px; border: 1px solid #e5e5e5; border-radius: 7px; background: #fff; font-size: 13px; }
+.qr-overlay-close:hover { background: #f4f4f4; }
+.qr-overlay-content { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 100%; text-align: center; animation: qr-overlay-scale .18s cubic-bezier(.2,.8,.2,1) both; }
+.qr-overlay-content h2 { max-width: 100%; margin: 0; font-size: clamp(22px, 3vw, 32px); font-weight: 500; letter-spacing: -.04em; line-height: 1.15; }
+.qr-overlay-code { width: min(72vh, 82vw); height: min(72vh, 82vw); background: #fff; }
+.qr-overlay-code svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.qr-overlay-url { max-width: calc(100vw - 32px); color: #414141; font: 18px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+@keyframes qr-overlay-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes qr-overlay-scale { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .qr-overlay-backdrop, .qr-overlay-content { animation: none; }
+}
 
 @media (max-width:1100px) {
   .brand-note { display: none; }
@@ -104,7 +138,12 @@ body.modal-open { overflow: hidden; }
   .contact-panel { grid-template-columns: 1fr; }
   .contact-license-card { width: 100%; max-width: 300px; margin: auto; }
   .contact-qr-large { width: 160px; height: 160px; }
+  .contact-qr-large .contact-qr-code { width: 160px; height: 160px; }
   .contact-social-grid { grid-template-columns: 1fr; }
+  .qr-overlay-dialog { padding: 62px 16px 20px; }
+  .qr-overlay-close { top: 14px; right: 14px; }
+  .qr-overlay-content { gap: 17px; }
+  .qr-overlay-url { font-size: clamp(13px, 4vw, 17px); }
 }
 @media (max-width:620px) {
   html { scroll-padding-top: 88px; }

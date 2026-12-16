@@ -63,6 +63,15 @@
 @keyframes scene-out { to { opacity: 0; } }
 @keyframes scene-in { from { opacity: 0; } to { opacity: 1; } }
 
+@media (min-width:701px) and (max-width:850px) {
+  .nav-wrap { padding: 0 20px; gap: 12px; }
+  .header nav { gap: 10px; }
+  .header nav .header-qr-action { gap: 4px; font-size: 11px; }
+  .header nav .header-qr-action .icon { width: 14px; height: 14px; }
+  .header .nav-cta { gap: 8px; padding: 8px 10px; font-size: 11px; }
+  .header .nav-cta .icon { width: 13px; height: 13px; }
+}
+
 @media (min-width:701px) and (max-height:680px) {
   .header { height: 54px; }
   .puzzle-hero { padding-top: 54px; }
@@ -98,8 +107,8 @@
   .header { height: 58px; }
   .nav-wrap { padding: 0 18px; gap: 12px; }
   .devin-wordmark { width: 92px; height: auto; }
-  .brand-note { display: block; padding: 0; border: 0; margin-left: auto; font-size: 9px; }
-  .brand-note > span, .header nav { display: none; }
+  .brand-note, .header nav { display: none; }
+  .mobile-qr-toggle { display: inline-flex; min-height: 34px; padding: 6px 8px; font-size: 11px; }
   .nav-cta { font-size: 10px; padding: 8px 10px; gap: 6px; }
   .nav-cta .icon { width: 11px; height: 11px; }
   .puzzle-hero { padding: 58px 8px 0; }
@@ -129,6 +138,13 @@
   .puzzle-footer > a { font-size: 0; }
   .puzzle-footer > a .icon { width: 16px; height: 16px; }
   .puzzle-footer > button { margin-left: auto; margin-right: 12px; }
+}
+@media (max-width:370px) {
+  .nav-wrap { padding: 0 12px; gap: 8px; }
+  .mobile-qr-toggle { gap: 4px; padding: 6px 7px; font-size: 10px; }
+  .nav-cta { gap: 5px; padding: 7px 8px; }
+  .nav-cta-full { display: none; }
+  .nav-cta-short { display: inline; }
 }
 @media (max-width:700px) and (max-height:720px) {
   .puzzle-heading { padding: 5px 10px 11px; gap: 5px; }
