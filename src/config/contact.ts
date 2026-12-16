@@ -11,17 +11,17 @@ export const qrTargets = {
   license: {
     title: 'Chiedimi una licenza',
     url: contact.licenseUrl,
-    ariaLabel: 'Mostra a schermo intero il QR per chiedere una licenza',
+    ariaLabel: 'Inquadra o tocca per ingrandire il QR per chiedere una licenza',
   },
   telegram: {
     title: 'Canale Telegram',
     url: contact.telegramUrl,
-    ariaLabel: 'Mostra a schermo intero il QR per il canale Telegram',
+    ariaLabel: 'Tocca per ingrandire il QR del canale Telegram',
   },
   luma: {
     title: 'Devin AI Trento su Luma',
     url: contact.lumaUrl,
-    ariaLabel: 'Mostra a schermo intero il QR per gli eventi su Luma',
+    ariaLabel: 'Tocca per ingrandire il QR degli eventi su Luma',
   },
 } as const;
 
