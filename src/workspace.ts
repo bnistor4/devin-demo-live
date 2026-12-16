@@ -10,6 +10,12 @@ const escape = (value: string) => value.replace(/[&<>"']/g, char => ({
   "'": '&#39;',
 }[char]!));
 
+const sourceCaptions = {
+  video: 'Fotogramma dal video ufficiale di Devin',
+  site: 'Immagine ufficiale da devin.ai',
+  docs: 'Schermata dalla documentazione ufficiale di Devin',
+};
+
 function renderPractical(demo: Demo) {
   const list = (items: string[]) => `<ul>${items.map(item => `<li>${escape(item)}</li>`).join('')}</ul>`;
   return `<div class="practical-panel">
@@ -22,7 +28,8 @@ function renderVisual(demo: Demo, stepIndex: number) {
   if (stepIndex === demo.steps.length) return renderPractical(demo);
   const step = demo.steps[stepIndex];
   if (step.image) {
-    return `<figure class="step-image-frame"><img src="${step.image}" alt="${escape(step.alt ?? '')}" /><figcaption>Fotogramma reale dal video ufficiale di Devin</figcaption></figure>`;
+    const caption = step.source ? sourceCaptions[step.source] : '';
+    return `<figure class="step-image-frame"><img src="${step.image}" alt="${escape(step.alt ?? '')}" /><figcaption>${caption}</figcaption></figure>`;
   }
   return `<div class="step-mock">${step.mock?.() ?? ''}</div>`;
 }
@@ -53,17 +60,18 @@ export function renderWorkspace(demo: Demo, stepIndex: number, icon: Icon, devin
             <h3 tabindex="-1">${escape(step.title)}</h3>
             ${step.text ? `<p class="step-text">${escape(step.text)}</p>` : ''}
           </section>
-          <div class="step-controls">
-            <nav class="step-navigation" aria-label="Navigazione dei passi">
-              <button type="button" data-action="previous" ${stepIndex === 0 ? 'disabled' : ''}>${icon('arrow')}<span>Indietro</span></button>
-              <button type="button" data-action="next" ${isPractical ? 'disabled' : ''}><span>${nextLabel}</span>${icon('arrow')}</button>
+            <div class="step-controls">
+              <nav class="step-navigation" aria-label="Navigazione dei passi">
+                <button type="button" data-action="previous" ${stepIndex === 0 ? 'disabled' : ''}>${icon('arrow')}<span>Indietro</span></button>
+              ${isPractical
+                ? '<button class="is-primary" type="button" data-action="next-demo"><span>Prossimo pezzo →</span></button>'
+                : `<button type="button" data-action="next"><span>${nextLabel}</span>${icon('arrow')}</button>`}
             </nav>
             <div class="step-dots" aria-label="Seleziona un passo">${dots}</div>
           </div>
         </div>
         <div class="workspace-visual-column">
           <div class="visual-stage" aria-label="Visual del passo: ${escape(step.title)}">${renderVisual(demo, stepIndex)}</div>
-          ${isPractical ? `<div class="practical-actions"><button class="next-piece" type="button" data-action="next-demo">Prossimo pezzo →</button><a href="#esplora" data-action="close">Torna al puzzle</a></div>` : ''}
         </div>
       </div>
     </section>

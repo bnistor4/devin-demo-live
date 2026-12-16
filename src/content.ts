@@ -27,6 +27,7 @@ export type Step = {
   text: string;
   image?: string;
   alt?: string;
+  source?: 'video' | 'site' | 'docs';
   mock?: () => string;
 };
 
@@ -58,12 +59,13 @@ const automationTriggers = () => `
     <span class="trigger-chip">Pianificazione</span><span class="trigger-chip">Webhook</span>
   </div>`;
 
-const automationFlow = () => `
+const automationFlow = (trigger: string, condition: string, action: string) => `
   <div class="automation-card">
-    <div class="automation-card-heading"><span>Trigger</span><span>Condizioni</span><span>Azione</span></div>
-    <div class="automation-row"><small>Trigger</small><strong>GitHub · check fallito</strong></div>
-    <div class="automation-row"><small>Condizioni</small><strong>repository acme-api · branch main</strong></div>
-    <div class="automation-row"><small>Azione</small><strong>Avvia una sessione Devin: trova la causa e apri una PR con la correzione</strong></div>
+    <div class="automation-flow-step"><small>Trigger</small><strong>${trigger}</strong></div>
+    <span class="automation-flow-arrow" aria-hidden="true">↓</span>
+    <div class="automation-flow-step"><small>Condizioni</small><strong>${condition}</strong></div>
+    <span class="automation-flow-arrow" aria-hidden="true">↓</span>
+    <div class="automation-flow-step"><small>Azione</small><strong>${action}</strong></div>
   </div>`;
 
 const alertMock = () => `
@@ -80,11 +82,7 @@ const alertMock = () => `
   </div>`;
 
 const scheduledMock = () => `
-  <div class="automation-card schedule-card">
-    <div class="automation-row"><small>Trigger</small><strong>Ogni giorno · 9:00</strong></div>
-    <div class="automation-row"><small>Condizioni</small><strong>Linear · team engineering · stato todo</strong></div>
-    <div class="automation-row"><small>Azione</small><strong>Rivedi i ticket senza attività recente</strong></div>
-  </div>`;
+  ${automationFlow('Ogni mattina · 9:00', 'Linear · team engineering · stato todo', 'Rivedi i ticket senza attività recente')}`;
 
 const slackMessage = () => `
   <div class="slack-mock">
@@ -134,24 +132,28 @@ export const demos: Demo[] = [
         title: 'Descrivi il compito',
         text: 'Scrivi in parole normali cosa vuoi ottenere e com’è fatto il risultato finito. Puoi farlo dal sito di Devin, da Slack o Teams, da un ticket Linear o Jira, o con un commento /devin su GitHub.',
         image: sessionPrompt,
+        source: 'video',
         alt: 'Schermata Devin con la descrizione di un compito per una nuova sessione',
       },
       {
         title: 'Devin lavora sul suo computer',
         text: 'Legge il codice, esegue comandi, scrive le modifiche. Puoi guardarlo lavorare e correggere la rotta in qualsiasi momento, oppure chiudere il portatile: continua nel cloud.',
         image: sessionWorking,
+        source: 'video',
         alt: 'Devin al lavoro nel terminale e nell’editor della sua macchina virtuale',
       },
       {
         title: 'Apre la pull request',
         text: 'Quando ha finito, ti consegna una pull request: la proposta di modifica che il tuo team rivede, con la spiegazione di cosa ha fatto e perché. E si offre di testarla.',
         image: sessionPr,
+        source: 'video',
         alt: 'Pull request preparata da Devin con descrizione delle modifiche',
       },
       {
         title: 'Tu decidi',
         text: 'Rivedi, chiedi modifiche nella stessa chat, e quando ti convince fai il merge. L’ultima parola resta alle persone.',
         image: sessionMerged,
+        source: 'video',
         alt: 'Pull request pronta per la revisione e il merge da parte del team',
       },
     ],
@@ -178,6 +180,7 @@ export const demos: Demo[] = [
         title: 'Scegli il sistema',
         text: 'Linux è la scelta predefinita. Per le app che lo richiedono, Devin può lavorare anche su macOS o Windows: lo scegli quando avvii la sessione.',
         image: vmChoose,
+        source: 'video',
         alt: 'Impostazioni per scegliere il sistema operativo della macchina virtuale',
       },
       {
@@ -189,12 +192,14 @@ export const demos: Demo[] = [
         title: 'macOS: app per iPhone e Mac',
         text: 'Sulle macchine macOS ha Xcode e il simulatore iOS: può costruire e testare app per iPhone e Mac, e caricare le build su TestFlight.',
         image: vmIosPrompt,
+        source: 'video',
         alt: 'Richiesta di Devin per costruire e testare un’app su macOS con Xcode',
       },
       {
         title: 'Il risultato, sul simulatore',
         text: 'Qui Devin ha costruito un’app di finanza personale e la sta provando su un iPhone 17 simulato, dentro la sua macchina macOS.',
         image: vmIphone,
+        source: 'site',
         alt: 'App di finanza personale aperta sul simulatore di iPhone 17 nella macchina macOS',
       },
     ],
@@ -221,30 +226,35 @@ export const demos: Demo[] = [
         title: 'Prepara l’ambiente',
         text: 'Dopo aver aperto la pull request, Devin avvia l’app sul suo computer: installa le dipendenze, accende i servizi, fa il login dove serve.',
         image: testComputer,
+        source: 'video',
         alt: 'Schermata del computer di Devin mentre prepara l’ambiente per provare l’app',
       },
       {
         title: 'Clicca come un utente',
         text: 'Legge le modifiche, scrive un piano di test breve e lo esegue nel browser: clic, moduli, trascinamenti, sul percorso che dimostra che la modifica funziona.',
         image: recording,
+        source: 'site',
         alt: 'Registrazione del test end-to-end mentre Devin usa l’app nel browser',
       },
       {
         title: 'Registra tutto',
         text: 'Mentre prova, registra lo schermo e annota i momenti chiave. Il video arriva a te come allegato: non devi scaricare niente per vedere se funziona.',
         image: testRecording,
+        source: 'video',
         alt: 'Video della prova dell’app allegato al riepilogo del test',
       },
       {
         title: 'Ogni controllo, verificato',
         text: 'Nel riepilogo vedi quali controlli sono passati e quali no. Qui: 7 superati, 0 falliti.',
         image: testPassed,
+        source: 'video',
         alt: 'Riepilogo dei test end-to-end con sette controlli superati e zero falliti',
       },
       {
         title: 'Anche su telefono e desktop',
         text: 'Lo stesso vale per app mobili e desktop: qui un flusso di prenotazione provato sia su iPhone simulato sia nel browser.',
         image: testSeat,
+        source: 'site',
         alt: 'Flusso di prenotazione verificato su iPhone simulato e nel browser desktop',
       },
     ],
@@ -271,30 +281,35 @@ export const demos: Demo[] = [
         title: 'Apri la pull request',
         text: 'Basta un commento /devin review sulla PR, oppure aggiungere Devin tra i revisori su GitHub.',
         image: reviewOpen,
+        source: 'video',
         alt: 'Pull request pronta per essere esaminata da Devin Review',
       },
       {
         title: 'Trova i problemi',
         text: 'Raggruppa le modifiche collegate e segnala bug e vulnerabilità. Qui ne ha trovati due: una barra che si blocca dopo il caricamento e controlli che escono dallo schermo sui telefoni stretti.',
         image: reviewBugs,
+        source: 'video',
         alt: 'Devin Review segnala due problemi nella pull request, inclusi controlli fuori schermo',
       },
       {
         title: 'Spiega, citando il codice',
         text: 'Puoi fargli domande sul diff: risponde indicando le righe esatte e il perché del problema.',
         image: reviewExplain,
+        source: 'video',
         alt: 'Spiegazione di Devin Review con riferimenti alle righe del codice modificato',
       },
       {
         title: 'Propone la correzione',
         text: 'Prepara la modifica e la lascia a te da approvare. Con Auto-Fix, la sessione che ha aperto la PR può correggere da sola.',
         image: reviewFix,
+        source: 'video',
         alt: 'Correzione proposta da Devin Review e in attesa di approvazione',
       },
       {
         title: 'Su ogni nuova PR',
         text: 'Puoi attivare la revisione automatica per i repository o gli autori che scegli.',
         image: reviewAuto,
+        source: 'video',
         alt: 'Impostazioni per attivare Devin Review automaticamente su nuove pull request',
       },
     ],
@@ -325,7 +340,11 @@ export const demos: Demo[] = [
       {
         title: 'Aggiungi le condizioni',
         text: 'Filtri facoltativi: solo un repository, solo una certa etichetta, solo un canale.',
-        mock: automationFlow,
+        mock: () => automationFlow(
+          'GitHub · check fallito',
+          'repository acme-api · branch main',
+          'Avvia una sessione Devin: trova la causa e apri una PR con la correzione',
+        ),
       },
       {
         title: 'Esempio: un alert in produzione',
@@ -372,6 +391,7 @@ export const demos: Demo[] = [
         title: 'Funziona così anche in Slack',
         text: 'Un esempio reale di conversazione con Devin in Slack: risponde nel thread e tiene aggiornati tutti.',
         image: slackThread,
+        source: 'docs',
         alt: 'Conversazione reale con Devin in un thread Slack, con aggiornamenti sulla pull request',
       },
       {

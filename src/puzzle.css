@@ -42,9 +42,9 @@
 .piece-0:hover .piece-arrow { background: white; color: #317cff; border-color: white; }
 .puzzle-piece.is-explored .piece-hint { opacity: .9; }
 .puzzle-center { --row: 1; --col: 1; --piece-bg: #191919; --piece-clip: url(#piece-center); z-index: 2; pointer-events: none; }
-.puzzle-heading { position: absolute; left: calc(100% / 3); top: calc(100% / 3); width: calc(100% / 3); height: calc(100% / 3); z-index: 3; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; gap: clamp(10px, 1.2vh, 18px); padding: 12px; }
-.puzzle-heading img { filter: invert(1); width: 100px; height: auto; }
-.puzzle-heading h1 { font-size: clamp(30px, 3.6vw, 58px); font-weight: 500; line-height: .99; letter-spacing: -.065em; margin: 0; }
+.puzzle-heading { position: absolute; left: calc(100% / 3); top: calc(100% / 3); width: calc(100% / 3); height: calc(100% / 3); z-index: 3; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; gap: clamp(6px, 1vh, 12px); padding: 12px; }
+.puzzle-heading img { filter: invert(1); width: clamp(64px, 6vw, 90px); height: auto; }
+.puzzle-heading h1 { font-size: clamp(26px, 2.6vw, 44px); font-weight: 500; line-height: 1.02; letter-spacing: -.065em; margin: 0; }
 .puzzle-heading p { font-size: 11px; color: #a3a3a3; margin: 0; }
 .puzzle-footer { min-height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 16px; color: #757575; font-size: 10px; }
 .puzzle-progress { display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; color: #191919; }
@@ -78,6 +78,11 @@
   .puzzle-heading img { width: 76px; }
   .puzzle-heading h1 { font-size: clamp(25px, 3vw, 39px); }
   .puzzle-heading p { display: none; }
+}
+@media (min-width:701px) and (max-height:500px) {
+  .puzzle-heading { gap: 5px; padding: 8px; }
+  .puzzle-heading img { width: 48px; }
+  .puzzle-heading h1 { font-size: clamp(20px, 2vw, 24px); line-height: 1.02; }
 }
 @media (max-width:1000px) and (min-width:701px) {
   .piece-meta { font-size: 9px; }
