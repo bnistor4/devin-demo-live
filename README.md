@@ -48,9 +48,12 @@ Tutte le esperienze sono dichiaratamente simulate. Non avviano sessioni reali, n
 ## Struttura
 
 - `src/main.ts`: esperienze, contenuti e interazioni;
+- `src/page.ts`: pagina principale, spazio di lavoro illustrativo e contatti;
 - `src/style.css`: stile responsive e modalità movimento ridotto;
+- `src/design-system/`: token del tema chiaro Devin e font Inter;
+- `src/assets/brand/`: loghi ufficiali Devin e Cognition, incorporati offline;
 - `src/config/contact.ts`: contatti e CTA;
 - `scripts/serve.mjs`: server della build di produzione;
 - `vite.config.ts`: produzione di un singolo HTML auto-contenuto.
 
-I font DM Sans e Space Grotesk sono distribuiti localmente tramite i pacchetti Fontsource, con licenza SIL Open Font License (vedi `THIRD_PARTY_NOTICES.md`).
+Il design usa i token del prodotto Devin, Inter e i loghi ufficiali Cognition/Devin, senza dipendenze di rete. Le fonti sono documentate in `BRAND_SOURCES.md`. Il font Inter è distribuito localmente tramite Fontsource, con licenza SIL Open Font License (vedi `THIRD_PARTY_NOTICES.md`).

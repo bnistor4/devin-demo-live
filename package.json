@@ -10,8 +10,7 @@
     "start": "node scripts/serve.mjs"
   },
   "devDependencies": {
-    "@fontsource/dm-sans": "^5.2.0",
-    "@fontsource/space-grotesk": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.8",
     "typescript": "~5.9.3",
     "vite": "^7.3.0",
     "vite-plugin-singlefile": "^2.3.0"
