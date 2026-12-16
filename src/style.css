@@ -14,7 +14,7 @@ img { max-width: 100%; display: block; }
 h1, h2, h3, p { margin-top: 0; }
 .icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.sr-only, .imessage .chat-author { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .skip-link { position: fixed; top: -80px; left: 20px; z-index: 150; background: var(--primary-action); color: white; padding: 12px 20px; border-radius: 8px; }
 .skip-link:focus { top: 12px; }
 .header { height: 76px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; background: rgb(252 252 252 / .96); backdrop-filter: blur(16px); }
@@ -321,7 +321,6 @@ body.modal-open { overflow: hidden; }
 .imessage-avatar img { height: 14px; width: 12px; }
 .imessage .chat-message { border-radius: 12px; background: #f2f2f2; padding: 11px 13px; margin-right: 35px; }
 .imessage .chat-message.outgoing { background: #e9f2ff; border: 0; margin-left: 35px; margin-right: 14px; }
-.imessage .chat-author { display: none; }
 .research-question { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; }
 .research-question > .icon { width: 19px; height: 19px; color: #777; margin-top: 3px; }
 .research-question h3 { font-weight: 500; font-size: 22px; letter-spacing: -.04em; line-height: 1.25; margin: 0; }
