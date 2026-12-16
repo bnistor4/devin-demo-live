@@ -154,7 +154,7 @@ function renderModal(){
     else if(a==='parallel-start'){if(selectedTasks.size<2)return;phase=1;done();renderModal();}
     else if(a==='auto-event'){autoCount++;done();renderModal();}
     else {phase++;if((d.id==='bot'||d.id==='ricerca')&&phase>=1||['sessioni','review','test','chat'].includes(d.id)&&phase>=2)done();renderModal();}
-    document.querySelector<HTMLButtonElement>('.demo-action, .chat-link, #close-modal')?.focus({preventScroll:true});
+    (document.querySelector<HTMLButtonElement>('.demo-action')??document.querySelector<HTMLButtonElement>('.chat-link')??document.querySelector<HTMLButtonElement>('#close-modal'))?.focus({preventScroll:true});
   });
   document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach(b=>b.onclick=()=>{prompt=b.dataset.preset!;document.querySelector<HTMLTextAreaElement>('#task-prompt')!.value=prompt;});
   document.querySelectorAll<HTMLButtonElement>('[data-role]').forEach(b=>b.onclick=()=>{selected=b.dataset.role!;phase=0;renderModal();document.querySelector<HTMLButtonElement>(`[data-role="${selected}"]`)?.focus();});
