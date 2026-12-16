@@ -1,0 +1,54 @@
+/* Devin light-theme tokens, from @devin/ds-kit 0.1.0.
+ * Product typography: Inter. Brand files: https://devin.ai/brand.
+ * See BRAND_SOURCES.md for provenance and offline packaging.
+ */
+:root {
+  --text-primary: 25 25 25;
+  --text-secondary: 25 25 25 / 0.56;
+  --text-disabled: 25 25 25 / 0.4;
+  --text-primary-strong: 0 0 0;
+  --text-primary-inverse: 255 255 255;
+  --bg-page: 252 252 252;
+  --bg-wash: 248 248 248;
+  --bg-elevated: 255 255 255;
+  --bg-accent-neutral: 54 54 54;
+  --bg-accent-primary: 49 124 255;
+  --text-accent-primary: 49 124 255;
+  --border-accent-primary: 49 124 255;
+  --border-primary: 0 0 0 / 0.08;
+  --border-secondary: 0 0 0 / 0.06;
+  --tint-primary: 0 0 0 / 0.08;
+  --tint-secondary: 0 0 0 / 0.06;
+  --tint-tertiary: 0 0 0 / 0.04;
+  --tint-accent-secondary: 49 124 255 / 0.08;
+  --text-green: 0 165 88;
+  --text-red: 245 59 58;
+  --text-purple: 149 108 222;
+  --text-orange: 245 142 58;
+  --brand-green-legible: 0 127 68;
+  --brand-red-legible: 211 35 34;
+  --brand-orange-legible: 180 85 7;
+  --brand-cobalt: 37 93 240;
+  --bg-green: 62 237 155 / 0.2;
+  --bg-orange: 245 142 58 / 0.12;
+  --bg-red: 245 59 58 / 0.12;
+  --shadow-shadow-sm: 0 0 0 / 0.05;
+  --shadow-shadow-base: 0 0 0 / 0.06;
+  --shadow-shadow-2xl: 0 0 0 / 0.25;
+  --shadow-L1: 0 1px 2px 0 rgb(var(--shadow-shadow-sm));
+  --shadow-L2: 0 1px 3px 0 rgb(var(--shadow-shadow-base)), 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --shadow-L4: 0 25px 50px -12px rgb(var(--shadow-shadow-2xl));
+
+  --bg: rgb(var(--bg-page));
+  --surface: rgb(var(--bg-elevated));
+  --text: rgb(var(--text-primary));
+  --text-muted: #626262;
+  --border: rgb(var(--border-primary));
+  --accent: rgb(var(--text-accent-primary));
+  --accent-fg: #fff;
+  --primary-action: #191919;
+  --primary-action-fg: #fff;
+  --radius: 12px;
+  --font: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --display: var(--font);
+}
