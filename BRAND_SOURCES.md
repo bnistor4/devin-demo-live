@@ -1,6 +1,6 @@
 # Cognition / Devin: fonti del design
 
-Questa demo usa il linguaggio visivo del prodotto Devin: superfici bianche e grigie, testo quasi nero, bordi sottili, accento blu, controlli compatti e uno spazio di lavoro a pannelli. Non presenta un design system inventato come se fosse ufficiale.
+Questa demo usa il linguaggio visivo del prodotto Devin: superfici bianche e grigie, testo quasi nero, bordi sottili, accento blu e controlli compatti. Su richiesta del proprietario, la navigazione principale è un puzzle a tutto schermo: è una composizione originale per il meetup, non un componente ufficiale Cognition. I pezzi conducono con una transizione animata alle simulazioni a pannelli.
 
 ## Token del prodotto
 

@@ -1,6 +1,8 @@
 # Devin — dal dire al fare
 
-Una piattaforma interattiva in italiano per il meetup MUSE × Speck&Tech del 17 dicembre 2026. Otto simulazioni guidate: sessioni, Bot, PR e review, test UI, automazioni, chat, ricerca e sessioni parallele.
+Una piattaforma interattiva in italiano per il meetup MUSE × Speck&Tech del 17 dicembre 2026. La hero è un puzzle a tutto schermo con otto pezzi a incastro: scegli un argomento e il pezzo si espande nella simulazione. Tornando indietro, il puzzle si ricompone. Informazioni e contatti si trovano sotto, scorrendo la pagina.
+
+Otto simulazioni guidate: sessioni, Bot, PR e review, test UI, automazioni, chat, ricerca e sessioni parallele. Tutte locali: nessuna AI, API o trasmissione di dati.
 
 ## Sviluppo
 
@@ -48,7 +50,9 @@ Tutte le esperienze sono dichiaratamente simulate. Non avviano sessioni reali, n
 ## Struttura
 
 - `src/main.ts`: esperienze, contenuti e interazioni;
-- `src/page.ts`: pagina principale, spazio di lavoro illustrativo e contatti;
+- `src/page.ts`: pagina principale, hero-puzzle e contatti;
+- `src/puzzle.ts`, `src/puzzle.css`: pezzi SVG a incastro con pulsanti nativi, layout 3×3 su desktop e 2×4 su telefono;
+- `src/scene.ts`: espansione e ritorno animati con View Transitions native, fallback locale e rispetto di movimento ridotto;
 - `src/style.css`: stile responsive e modalità movimento ridotto;
 - `src/design-system/`: token del tema chiaro Devin e font Inter;
 - `src/assets/brand/`: loghi ufficiali Devin e Cognition, incorporati offline;

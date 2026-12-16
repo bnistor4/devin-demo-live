@@ -1,6 +1,9 @@
 import './design-system/typography.css';
 import './design-system/tokens.css';
 import './style.css';
+import './puzzle.css';
+import { renderPuzzle } from './puzzle';
+import { changeScene } from './scene';
 import { renderPage, devinSymbol } from './page';
 import appIcon192 from './assets/icon-192.png';
 import appIcon512 from './assets/icon-512.png';
@@ -57,7 +60,6 @@ const demos: Demo[] = [
 ];
 let explored = new Set<string>();
 try { explored = new Set(JSON.parse(localStorage.getItem('devin-explored') || '[]').filter((x: string) => demos.some(d=>d.id===x))); } catch { /* Storage is optional in file mode. */ }
-let filter = 'tutte';
 let active: Demo | null = null;
 let phase = 0;
 let selected = 'Marketing';
@@ -68,26 +70,13 @@ let chatText = 'Prepara una pagina per il prossimo meetup';
 let selectedTasks = new Set([0,1,2]);
 let previousFocus: HTMLElement | null = null;
 
-function card(d: Demo, i: number) {
-  return `<button class="demo-card" data-demo="${d.id}"><div class="card-top"><span class="card-icon">${icon(d.icon)}</span><span class="card-count">${String(i+1).padStart(2,'0')} ${explored.has(d.id)?icon('check','seen-icon'):''}</span></div><div class="card-tag">${d.tag}</div><h3>${d.title}</h3><p>${d.desc}</p><div class="card-bottom"><span>${d.line}</span><span class="round-arrow">${icon('arrow')}</span></div></button>`;
-}
 function render() {
-  const cards = demos.map((d, i) => filter === 'tutte' || d.category === filter ? card(d, i) : '').join('');
-  const filters = [['tutte','Tutte le possibilità'],['costruire','Costruire'],['collaborare','Collaborare'],['automatizzare','Automatizzare']]
-    .map(([id, label]) => `<button class="filter ${id === filter ? 'active' : ''}" data-filter="${id}" aria-pressed="${id === filter}">${label}${id === 'tutte' ? '<span>8</span>' : ''}</button>`).join('');
-  document.querySelector<HTMLDivElement>('#app')!.innerHTML = renderPage({ cards, filters, explored: explored.size, icon });
+  const puzzle = renderPuzzle(demos, explored, icon);
+  document.querySelector<HTMLDivElement>('#app')!.innerHTML = renderPage({ puzzle, explored: explored.size, icon });
   bindPage();
 }
 function bindPage() {
-  document.querySelector<HTMLButtonElement>('#start-session')!.onclick = () => openDemo('sessioni');
   document.querySelectorAll<HTMLButtonElement>('[data-demo]').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo!));
-  document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(b=>b.onclick=()=>{
-    filter=b.dataset.filter!;
-    const scroll=window.scrollY;
-    render();
-    window.scrollTo(0,scroll);
-    document.querySelector<HTMLButtonElement>(`[data-filter="${filter}"]`)?.focus({preventScroll:true});
-  });
   document.querySelector<HTMLButtonElement>('#surprise')!.onclick=()=>{
     const available=demos.filter(d=>!explored.has(d.id));
     openDemo((available.length?available:demos)[Math.floor(Math.random()*(available.length||demos.length))].id);
@@ -101,14 +90,23 @@ function saveProgress(){try{localStorage.setItem('devin-explored',JSON.stringify
 function toast(msg:string){const t=document.querySelector<HTMLElement>('#toast')!;t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);}
 function done(){if(active){explored.add(active.id);saveProgress();}}
 function openDemo(id:string){
-  active=demos.find(d=>d.id===id)!;phase=0;autoCount=0;selected='Marketing';channel='Slack';selectedTasks=new Set([0,1,2]);
-  previousFocus=document.activeElement as HTMLElement;document.body.classList.add('modal-open');renderModal();
-  document.querySelector<HTMLButtonElement>('#close-modal')?.focus();
+  previousFocus=document.activeElement as HTMLElement;
+  const source=previousFocus?.classList.contains('puzzle-piece') ? previousFocus : document.querySelector<HTMLElement>(`[data-demo="${id}"]`);
+  changeScene(()=>{
+    active=demos.find(d=>d.id===id)!;phase=0;autoCount=0;selected='Marketing';channel='Slack';selectedTasks=new Set([0,1,2]);
+    document.body.classList.add('modal-open');renderModal();
+    document.querySelector<HTMLButtonElement>('#close-modal')?.focus({preventScroll:true});
+  },source,()=>document.querySelector<HTMLElement>('.demo-modal'));
 }
 function closeDemo(){
-  const openerId=previousFocus?.dataset.demo;active=null;document.body.classList.remove('modal-open');const y=window.scrollY;render();window.scrollTo(0,y);
-  if(previousFocus?.id==='surprise'||previousFocus?.id==='start-session')document.getElementById(previousFocus.id)?.focus({preventScroll:true});
-  else (document.querySelector<HTMLButtonElement>(`[data-demo="${openerId}"]`)??document.querySelector<HTMLButtonElement>('[data-filter][aria-pressed="true"]'))?.focus({preventScroll:true});
+  const openerId=previousFocus?.dataset.demo;
+  const specialId=previousFocus?.id;
+  const opener=()=>specialId ? document.getElementById(specialId) : document.querySelector<HTMLElement>(`[data-demo="${openerId}"]`);
+  const y=window.scrollY;
+  changeScene(()=>{
+    active=null;document.body.classList.remove('modal-open');render();window.scrollTo(0,y);
+    (opener()??document.getElementById('surprise'))?.focus({preventScroll:true});
+  },document.querySelector<HTMLElement>('.demo-modal'),opener,true);
 }
 const status=(text:string,good=true)=>`<div class="result-banner ${good?'success':'warning'}">${icon(good?'check':'search')}<span>${text}</span></div>`;
 const action=(label:string,which='next',extra='')=>`<button class="button primary demo-action" data-action="${which}" ${extra}>${label} ${icon('arrow')}</button>`;
@@ -131,7 +129,7 @@ function demoView(d:Demo):string{
 function renderModal(){
   if(!active)return;
   const d=active;const i=demos.indexOf(d);
-  document.querySelector<HTMLDivElement>('#modal-root')!.innerHTML=`<div class="modal-backdrop"><section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description"><div class="modal-top"><span class="modal-breadcrumb"><img src="${devinSymbol}" width="18" height="21" alt="Devin" /><span>Demo</span><span class="breadcrumb-divider">/</span><strong>${d.tag}</strong></span><div><span class="simulated-label">Simulazione interattiva</span><button id="close-modal" aria-label="Chiudi la demo">${icon('close')}</button></div></div><div class="modal-content"><div class="modal-intro"><div class="modal-demo-label"><span class="card-icon">${icon(d.icon)}</span><span>ESPERIENZA 0${i+1} / 08</span></div><h2 id="modal-title">${d.title}</h2><p id="modal-description">${d.desc}</p><div class="modal-benefit">${icon('check')}<strong>${d.benefit}</strong></div><p class="modal-example">${d.example}</p><div class="modal-controls"><button data-action="restart">${icon('refresh')} Ricomincia la demo</button><span>ESC per uscire</span></div></div><div class="modal-workspace"><div class="demo-window">${demoView(d)}</div></div></div><div class="modal-bottom"><span>${icon('shield')} Tutto resta qui. Nessuna operazione reale.</span><button data-action="next-demo">Prossima possibilità ${icon('arrow')}</button></div></section></div>`;
+  document.querySelector<HTMLDivElement>('#modal-root')!.innerHTML=`<div class="modal-backdrop"><section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description"><div class="modal-top"><span class="modal-breadcrumb"><img src="${devinSymbol}" width="18" height="21" alt="Devin" /><span>Demo</span><span class="breadcrumb-divider">/</span><strong>${d.tag}</strong></span><div><span class="simulated-label">Simulazione interattiva</span><button id="close-modal" aria-label="Torna al puzzle">${icon('arrow')}<span>Torna al puzzle</span></button></div></div><div class="modal-content"><div class="modal-intro"><div class="modal-demo-label"><span class="card-icon">${icon(d.icon)}</span><span>ESPERIENZA 0${i+1} / 08</span></div><h2 id="modal-title">${d.title}</h2><p id="modal-description">${d.desc}</p><div class="modal-benefit">${icon('check')}<strong>${d.benefit}</strong></div><p class="modal-example">${d.example}</p><div class="modal-controls"><button data-action="restart">${icon('refresh')} Ricomincia la demo</button><span>ESC per uscire</span></div></div><div class="modal-workspace"><div class="demo-window">${demoView(d)}</div></div></div><div class="modal-bottom"><span>${icon('shield')} Tutto resta qui. Nessuna operazione reale.</span><button data-action="next-demo">Prossimo pezzo ${icon('arrow')}</button></div></section></div>`;
   document.querySelector<HTMLButtonElement>('#close-modal')!.onclick=closeDemo;
   document.querySelector<HTMLElement>('.modal-backdrop')!.onclick=e=>{if(e.target===e.currentTarget)closeDemo();};
   document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach(b=>b.onclick=()=>{
