@@ -53,9 +53,8 @@ export function renderPage({ puzzle, explored, icon }: {
           <div class="contact-license-card">
             <button class="contact-qr-button contact-qr-large" type="button" data-qr-kind="license" aria-label="${escape(qrTargets.license.ariaLabel)}">
               <span class="contact-qr-code" data-qr="${escape(contact.licenseUrl)}" aria-hidden="true"></span>
-              <span class="contact-qr-expand" aria-hidden="true">${icon('expand')}</span>
+              <span class="contact-qr-hint">${icon('expand')}<span>Inquadra o tocca per ingrandire</span></span>
             </button>
-            <span>Inquadra per chiedere una licenza</span>
             <code>${escape(displayUrl(contact.licenseUrl))}</code>
           </div>
         </div>
@@ -71,8 +70,7 @@ export function renderPage({ puzzle, explored, icon }: {
               </div>
               <button class="contact-qr-button contact-qr-small" type="button" data-qr-kind="telegram" aria-label="${escape(qrTargets.telegram.ariaLabel)}">
                 <span class="contact-qr-code" data-qr="${escape(contact.telegramUrl)}" aria-hidden="true"></span>
-                <span class="contact-qr-expand" aria-hidden="true">${icon('expand')}</span>
-                <span class="contact-qr-hint">Tocca per ingrandire</span>
+                <span class="contact-qr-hint">${icon('expand')}<span>Tocca per ingrandire</span></span>
               </button>
             </article>
             <article class="contact-social-card">
@@ -84,8 +82,7 @@ export function renderPage({ puzzle, explored, icon }: {
               </div>
               <button class="contact-qr-button contact-qr-small" type="button" data-qr-kind="luma" aria-label="${escape(qrTargets.luma.ariaLabel)}">
                 <span class="contact-qr-code" data-qr="${escape(contact.lumaUrl)}" aria-hidden="true"></span>
-                <span class="contact-qr-expand" aria-hidden="true">${icon('expand')}</span>
-                <span class="contact-qr-hint">Tocca per ingrandire</span>
+                <span class="contact-qr-hint">${icon('expand')}<span>Tocca per ingrandire</span></span>
               </button>
             </article>
           </div>

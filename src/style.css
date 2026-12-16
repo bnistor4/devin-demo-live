@@ -61,18 +61,17 @@ nav a:hover { color: var(--text); }
 .license-button { background: #191919; color: #fff; }
 .license-button:hover { background: #363636; }
 .contact-license-card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; text-align: center; }
-.contact-qr-button { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; padding: 0; background: transparent; cursor: pointer; }
-.contact-qr-button:hover .contact-qr-code { box-shadow: 0 2px 10px rgb(25 25 25 / .12); }
+.contact-qr-button { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; gap: 7px; padding: 0; background: transparent; cursor: pointer; }
 .contact-qr-code { display: grid; flex: 0 0 auto; place-items: center; background: #fff; }
 .contact-qr-code svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
-.contact-qr-large { width: 220px; height: 220px; }
+.contact-qr-large { width: 220px; }
 .contact-qr-large .contact-qr-code { width: 220px; height: 220px; }
 .contact-qr-small { width: 112px; }
 .contact-qr-small .contact-qr-code { width: 96px; height: 96px; }
-.contact-qr-expand { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 5px; background: rgb(255 255 255 / .94); color: #555; box-shadow: 0 1px 5px rgb(25 25 25 / .12); }
-.contact-qr-expand .icon { width: 13px; height: 13px; }
-.contact-qr-hint { margin-top: 5px; color: #777; font-size: 9px; line-height: 1.2; white-space: nowrap; }
-.contact-license-card > span { color: #555; font-size: 13px; }
+.contact-qr-hint { display: flex; align-items: center; justify-content: center; gap: 5px; color: #555; font-size: 13px; line-height: 1.25; white-space: nowrap; }
+.contact-qr-hint .icon { width: 14px; height: 14px; }
+.contact-qr-small .contact-qr-hint { color: #777; font-size: 9px; }
+.contact-qr-small .contact-qr-hint .icon { width: 12px; height: 12px; }
 .contact-license-card code, .contact-social-card code { color: #555; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .contact-social { margin-top: 32px; }
 .contact-social > h3 { margin: 0 0 16px; font-size: 20px; font-weight: 500; }
@@ -137,7 +136,7 @@ html.qr-overlay-open, body.qr-overlay-open { overflow: hidden; }
 @media (max-width:700px) {
   .contact-panel { grid-template-columns: 1fr; }
   .contact-license-card { width: 100%; max-width: 300px; margin: auto; }
-  .contact-qr-large { width: 160px; height: 160px; }
+  .contact-qr-large { width: 100%; max-width: 220px; }
   .contact-qr-large .contact-qr-code { width: 160px; height: 160px; }
   .contact-social-grid { grid-template-columns: 1fr; }
   .qr-overlay-dialog { padding: 62px 16px 20px; }
@@ -175,7 +174,7 @@ html.qr-overlay-open, body.qr-overlay-open { overflow: hidden; }
   .contact-social { margin-top: 26px; }
   .contact-social-grid { grid-template-columns: 1fr; }
   .contact-social-card { padding: 18px; }
-  .contact-qr-large { width: 160px; height: 160px; }
+  .contact-qr-large { width: 100%; max-width: 220px; }
   .footer { gap: 20px 10px; padding-bottom: 24px; }
   .footer-brand { width: 100%; justify-content: space-between; }
   .footer-brand > span { font-size: 10px; }
