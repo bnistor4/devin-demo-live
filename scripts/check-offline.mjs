@@ -1,0 +1,17 @@
+import { readFile, readdir } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const root = new URL('../', import.meta.url);
+const files = await readdir(new URL('dist/', root));
+assert.deepEqual(files, ['index.html'], 'La build deve contenere un unico HTML');
+const html = await readFile(new URL('dist/index.html', root), 'utf8');
+assert(!/<script[^>]+src=/i.test(html), 'Nessuno script esterno');
+assert(!/<link[^>]+href=["'](?!data:)/i.test(html), 'Nessuno stile o font esterno');
+assert(!/url\(\s*["']?(?!data:)[^)]*\.(?:woff2?|ttf|png|jpe?g|webp|svg)/i.test(html), 'Asset incorporati');
+assert(!/<img\b[^>]*\bsrc=["']https?:\/\//i.test(html), 'Nessuna immagine remota');
+assert(!/<input\b/i.test(html), 'Nessun elemento input nella pagina');
+assert(!/\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/.test(html), 'Nessuna richiesta API');
+assert(!/serviceWorker\.register/.test(html), 'Nessun service worker necessario');
+assert(html.includes('data:font/woff2;base64,'), 'Font incorporati');
+assert(html.includes('SIL OPEN FONT LICENSE'), 'Licenze dei font incluse');
+assert(html.includes('Vuoi provare Devin nel tuo lavoro? Scrivimi e troviamo il modo per farti avere una licenza per provarlo'), 'CTA esatta');
+console.log(`OK: un unico HTML di ${Math.round(html.length/1024)} KB, asset e font inclusi, zero dipendenze di rete.`);

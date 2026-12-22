@@ -1,0 +1,22 @@
+{
+  "name": "devin-demo-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "check:offline": "node scripts/check-offline.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
